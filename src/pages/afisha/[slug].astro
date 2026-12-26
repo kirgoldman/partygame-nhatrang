@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { calendarEvents, calendarAnchor, formatDate, datedEvent, eventDescription, nextEvents, type ClubEvent } from '../../data/calendar';
+import { breadcrumbs } from '../../data/schema';
+import { site } from '../../data/site';
+export function getStaticPaths() {
+  return calendarEvents.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: ClubEvent };
+const old = e.date < calendarAnchor;
+const title = `${e.title} — ${formatDate(e.date)} | Party Game`;
+const crumb = [{ name: 'Афиша игр', href: '/afisha/' }, { name: `${e.game.name} — ${formatDate(e.date)}`, href: e.href }];
+const schema = [breadcrumbs(crumb), ...(!old ? [datedEvent(e)] : [])];
+const others = nextEvents(e.game.slug).filter((other) => other.date > e.date).slice(0, 3);
+---
+<Base title={title} description={eventDescription(e)} ogImage={e.image} schema={schema} noindex={old}>
+  <Crumbs items={crumb} />
+  <header class="page-hero wrap">
+    <h1>{e.title} — {formatDate(e.date)}</h1>
+    <p class="lede">{e.game.day}, <time datetime={e.start}>{formatDate(e.date)}, {site.hours}</time> (UTC+7). {site.name}, {site.venue.name}, {site.venue.street}, центр Нячанга. {e.game.priceText ?? site.priceText} за весь вечер.</p>
+    {old ? <p>Дата уже прошла. Посмотрите <a href="/afisha/">актуальное расписание игр</a>.</p> :
+      <p>Игра запланирована по расписанию клуба. Перед визитом уточните проведение и свободные места в Telegram. Новичкам объясняем правила, можно прийти одному.</p>}
+    <div class="btn-row">
+      {!old && <a class="btn btn-primary" href={site.telegramGroup} rel="noopener">Записаться в Telegram</a>}
+      <a class="btn btn-ghost" href="/afisha/">Все даты игр</a>
+    </div>
+  </header>
+  <section class="section narrow prose">
+    <img src={e.image} alt={e.title} width="1200" height="630" style="width:100%;height:auto;border-radius:var(--radius-card)" />
+    <h2>Место, цена и формат</h2>
+    <ul>
+      <li>Клуб: {site.name}</li>
+      <li>Адрес: {site.venue.name}, {site.venue.street}, {site.venue.cityLatin}, Вьетнам. <a href={site.clubMapUrl} rel="noopener">Клуб на Google Картах</a>.</li>
+      <li>Время: {site.hours} по Вьетнаму (UTC+7).</li>
+      <li>Стоимость: {e.game.priceText ?? site.priceText} за вечер; еда и напитки отдельно.</li>
+      <li>Формат: {e.game.short}. {e.game.rounds}. Язык — русский.</li>
+      <li>Запись обязательна: <a href={site.telegramGroup} rel="noopener">Telegram-группа Party Game</a>.</li>
+    </ul>
+    <p>Подробнее об игре: <a href={e.game.href}>{e.game.name}</a>.</p>
+    {others.length > 0 && <><h2>Следующие даты этой игры</h2><ul>{others.map((other) => <li><a href={other.href}>{formatDate(other.date)} — {other.game.name}, {site.hours}</a></li>)}</ul></>}
+  </section>
+</Base>

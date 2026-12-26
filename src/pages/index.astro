@@ -8,6 +8,7 @@ import NextGame from '../components/NextGame.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import Reviews from '../components/Reviews.astro';
 import Week from '../components/Week.astro';
+import UpcomingEvents from '../components/UpcomingEvents.astro';
 import Faq from '../components/Faq.astro';
 import JoinBand from '../components/JoinBand.astro';
 import PostCards from '../components/PostCards.astro';
@@ -88,6 +89,7 @@ const featured = featuredIds.map((id) => allPosts.find((p) => p.id === id)).filt
   <section class="section week-sec" id="raspisanie">
     <div class="wrap">
       <NextGame />
+      <UpcomingEvents limit={4} />
       <div class="sec-head">
         <h2>Когда играем</h2>
         <ul class="sec-meta">

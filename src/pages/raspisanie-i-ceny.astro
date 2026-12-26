@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import Week from '../components/Week.astro';
+import UpcomingEvents from '../components/UpcomingEvents.astro';
 import Faq from '../components/Faq.astro';
 import JoinBand from '../components/JoinBand.astro';
 import { site, lila } from '../data/site';
@@ -45,6 +46,7 @@ const faq = [
   <section class="wrap">
     <h2 class="sr-only">Игровые вечера</h2>
     <Week />
+    <UpcomingEvents />
   </section>
 
   <section class="section narrow prose">

@@ -1,0 +1,27 @@
+---
+import { nextEvents, formatDate } from '../data/calendar';
+import { site } from '../data/site';
+interface Props { slug?: string; limit?: number; heading?: string; showCalendarLink?: boolean }
+const { slug, limit = 6, heading = 'Ближайшие игры по датам', showCalendarLink = true } = Astro.props;
+const events = nextEvents(slug).slice(0, limit);
+---
+<section class="dated-events" aria-label={heading}>
+  <h2>{heading}</h2>
+  <p class="muted">Время Нячанга (UTC+7). Игры запланированы по расписанию; актуальность и свободные места уточняйте в Telegram.</p>
+  <ul class="dated-list">
+    {events.map((e) => <li style={`--c:${e.game.color}`}>
+      <time datetime={e.start}>{e.game.day}, {formatDate(e.date)}</time>
+      <a href={e.href}>{e.game.name} в Нячанге</a>
+      <span>{site.hours} · {e.game.priceText ?? site.priceText}</span>
+    </li>)}
+  </ul>
+  {showCalendarLink && <a class="btn btn-ghost" href="/afisha/">Все даты и анонсы игр</a>}
+</section>
+<style>
+  .dated-events { margin: 1.5rem 0 2.5rem; }
+  .dated-list { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  .dated-list li { padding: .85rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: var(--radius-soft); display: grid; grid-template-columns: minmax(12rem,1fr) minmax(12rem,1.3fr) auto; gap: .5rem 1rem; align-items: center; }
+  .dated-list a { font-weight: 700; color: var(--c); }
+  .dated-list time, .dated-list span { font-size: .95rem; }
+  @media(max-width: 720px) { .dated-list li { grid-template-columns: 1fr; gap: .25rem; } }
+</style>

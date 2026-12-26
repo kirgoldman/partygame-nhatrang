@@ -6,6 +6,7 @@ import sharp from 'sharp';
 
 // ВАЖНО: когда купите домен — поменяйте адрес здесь и в src/data/site.ts (поле url)
 const SITE = 'https://partygame-nhatrang.com';
+const calendarAnchor = JSON.parse(readFileSync(new URL('./src/data/calendar-window.json', import.meta.url), 'utf8')).anchor;
 
 // Дата изменения в sitemap только настоящая: у статей блога берём поле updated (или date) из их файла.
 // У остальных страниц lastmod не указываем: честная дата изменения лучше, чем «дата сборки» у всех сразу.
@@ -66,6 +67,10 @@ export default defineConfig({
   markdown: { rehypePlugins: [rehypeBlogImages] },
   integrations: [
     sitemap({
+      filter(page) {
+        const m = page.match(/\/afisha\/(\d{4}-\d{2}-\d{2})-/);
+        return !m || m[1] >= calendarAnchor;
+      },
       serialize(item) {
         const m = item.url.match(/\/blog\/([^/]+)\/$/);
         item.lastmod = m ? blogLastmod(m[1]) : undefined;
