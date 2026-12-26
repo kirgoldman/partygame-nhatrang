@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import UpcomingEvents from '../../components/UpcomingEvents.astro';
+import { calendarAnchor, formatDate, upcomingEvents } from '../../data/calendar';
+import { site } from '../../data/site';
+import { breadcrumbs } from '../../data/schema';
+const crumb = [{ name: 'Афиша игр', href: '/afisha/' }];
+---
+<Base title="Афиша мафии, Авалона и настольных игр в Нячанге — даты и цены | Party Game"
+  description="Календарь игр Party Game в Нячанге: городская мафия по субботам, Авалон по четвергам, Кровь на часовой башне по средам и воскресеньям. Конкретные даты, 19:00–23:00, запись в Telegram."
+  schema={[breadcrumbs(crumb)]}>
+  <Crumbs items={crumb} />
+  <header class="page-hero wrap">
+    <h1>Афиша игр в Нячанге</h1>
+    <p class="lede">Мафия, Авалон и «Кровь на часовой башне» на русском языке в клубе Party Game. Играем в {site.venue.name}, {site.venue.street}, с {site.hours}. Цена игрового вечера — {site.priceText}.</p>
+    <p class="muted">Календарь составлен {formatDate(calendarAnchor)} по постоянному расписанию. Возможны изменения, особенно в праздники; запись обязательна.</p>
+  </header>
+  <div class="wrap"><UpcomingEvents limit={upcomingEvents.length} heading="Календарь мероприятий" showCalendarLink={false} /></div>
+  <section class="section narrow prose">
+    <h2>Как записаться</h2>
+    <p>Выберите игру и дату, затем запишитесь в <a href={site.telegramGroup} rel="noopener">Telegram-группе Party Game</a>. Можно прийти одному и без опыта. Еда и напитки оплачиваются отдельно.</p>
+    <p><a href="/raspisanie-i-ceny/">Постоянное расписание и цены</a> · <a href="/gde-my-igraem/">Адрес и карта</a></p>
+  </section>
+</Base>

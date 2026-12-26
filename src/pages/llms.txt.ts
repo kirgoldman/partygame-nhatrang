@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site, week, lila } from '../data/site';
+import { upcomingEvents, formatDate } from '../data/calendar';
 
 export const GET: APIRoute = async () => {
   const u = (p: string) => new URL(p, site.url).toString();
@@ -27,6 +28,10 @@ export const GET: APIRoute = async () => {
 ${schedule}
 - Лила (игра самопознания): ${lila.start}, ${lila.days}, ${lila.time}, длительность ${lila.duration}; ${lila.prices.map((p) => `${p.label.toLowerCase()} ${p.price} ${p.unit}`).join(', ')}
 
+## Ближайшие игры по датам (UTC+7)
+Анонсы по расписанию клуба; уточняйте проведение и свободные места в Telegram.
+${upcomingEvents.map(e => `- ${formatDate(e.date)}, ${e.game.name}, ${site.hours}, ${e.game.priceText ?? site.priceText}: ${u(e.href)}`).join('\n')}
+
 ## Частые вопросы
 - Чем заняться в Нячанге вечером? Прийти на игровой вечер клуба ${site.name}: мафия, Авалон и «Кровь на часовой башне» на русском, среда, четверг, суббота, воскресенье, ${site.hours}, ${site.venue.name}, ${site.venue.street}.
 - Сколько стоит? Авалон — ${site.priceText}, мафия и «Кровь на часовой башне» — 200 000 ₫ за весь вечер.
@@ -43,6 +48,7 @@ ${schedule}
 - [Сценарий Trouble Brewing](${u('/krov-na-chasovoy-bashne/trouble-brewing/')}): все 22 роли «Крови на часовой башне», состав стола, ночной порядок; у каждой роли своя страница
 - [Куда сходить в Нячанге](${u('/kuda-shodit-v-nyachange/')}): места с адресами, ценами и часами: Hang Heo, остров Чампа, кафе с поездом, вечера игр
 - [Игра Лила](${u('/lila/')}): трансформационная игра самопознания
+- [Афиша с конкретными датами](${u('/afisha/')})
 - [Расписание и цены](${u('/raspisanie-i-ceny/')})
 - [Где играем](${u('/gde-my-igraem/')}): адрес и карта
 - [О клубе](${u('/o-klube/')})

@@ -7,6 +7,7 @@ import Faq from '../components/Faq.astro';
 import JoinBand from '../components/JoinBand.astro';
 import Icon from '../components/Icon.astro';
 import ClubVideo from '../components/ClubVideo.astro';
+import UpcomingEvents from '../components/UpcomingEvents.astro';
 import { site } from '../data/site';
 import { breadcrumbs, faqSchema } from '../data/schema';
 
@@ -32,6 +33,7 @@ interface Props {
 }
 
 const p = Astro.props;
+const calendarSlug = ({ '/mafiya-nyachang/': 'mafiya', '/avalon/': 'avalon', '/krov-na-chasovoy-bashne/': 'krov-na-chasovoy-bashne' } as Record<string, string>)[p.href];
 const schema = [breadcrumbs([{ name: p.crumb, href: p.href }]), faqSchema(p.faq), ...(p.schema ?? [])];
 ---
 
@@ -70,6 +72,8 @@ const schema = [breadcrumbs([{ name: p.crumb, href: p.href }]), faqSchema(p.faq)
         }
       </dl>
     </div>
+
+    {calendarSlug && <div class="wrap"><UpcomingEvents slug={calendarSlug} limit={3} /></div>}
 
     {
       p.video && (
